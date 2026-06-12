@@ -1,0 +1,97 @@
+[
+  {
+    "displayName": "CA01 - Require MFA for all users",
+    "state": "enabledForReportingButNotEnforced",
+    "conditions": {
+      "users": {
+        "includeUsers": ["All"],
+        "excludeUsers": ["<break-glass-account-object-id>"]
+      },
+      "applications": {
+        "includeApplications": ["All"]
+      },
+      "clientAppTypes": ["all"]
+    },
+    "grantControls": {
+      "operator": "OR",
+      "builtInControls": ["mfa"]
+    }
+  },
+  {
+    "displayName": "CA02 - Block legacy authentication",
+    "state": "enabledForReportingButNotEnforced",
+    "conditions": {
+      "users": {
+        "includeUsers": ["All"],
+        "excludeUsers": ["<break-glass-account-object-id>"]
+      },
+      "applications": {
+        "includeApplications": ["All"]
+      },
+      "clientAppTypes": ["exchangeActiveSync", "other"]
+    },
+    "grantControls": {
+      "operator": "OR",
+      "builtInControls": ["block"]
+    }
+  },
+  {
+    "displayName": "CA03 - Require compliant or hybrid-joined device for administrators",
+    "state": "enabledForReportingButNotEnforced",
+    "conditions": {
+      "users": {
+        "includeRoles": [
+          "62e90394-69f5-4237-9190-012177145e10",
+          "194ae4cb-b126-40b2-bd5b-6091b380977d"
+        ],
+        "excludeUsers": ["<break-glass-account-object-id>"]
+      },
+      "applications": {
+        "includeApplications": ["All"]
+      },
+      "clientAppTypes": ["all"]
+    },
+    "grantControls": {
+      "operator": "AND",
+      "builtInControls": ["mfa", "compliantDevice", "domainJoinedDevice"]
+    }
+  },
+  {
+    "displayName": "CA04 - Require MFA for risky sign-ins",
+    "state": "enabledForReportingButNotEnforced",
+    "conditions": {
+      "users": {
+        "includeUsers": ["All"],
+        "excludeUsers": ["<break-glass-account-object-id>"]
+      },
+      "applications": {
+        "includeApplications": ["All"]
+      },
+      "signInRiskLevels": ["high", "medium"],
+      "clientAppTypes": ["all"]
+    },
+    "grantControls": {
+      "operator": "OR",
+      "builtInControls": ["mfa"]
+    }
+  },
+  {
+    "displayName": "CA05 - Require MFA for guest and external users",
+    "state": "enabledForReportingButNotEnforced",
+    "conditions": {
+      "users": {
+        "includeGuestsOrExternalUsers": {
+          "guestOrExternalUserTypes": "b2bCollaborationGuest,b2bCollaborationMember"
+        }
+      },
+      "applications": {
+        "includeApplications": ["All"]
+      },
+      "clientAppTypes": ["all"]
+    },
+    "grantControls": {
+      "operator": "OR",
+      "builtInControls": ["mfa"]
+    }
+  }
+]
