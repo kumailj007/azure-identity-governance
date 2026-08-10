@@ -23,9 +23,6 @@ A Conditional Access and identity-governance baseline for Microsoft Entra ID, ex
 
 ---
 
-## How it maps to SC-300 exam domains
-
-| SC-300 domain | Implemented by |
 |---|---|
 | Implement identities in Entra ID | Persona/access-tier model, break-glass account design |
 | Authentication & access management | CA policies, MFA enforcement, legacy-auth block, risk-based access |
