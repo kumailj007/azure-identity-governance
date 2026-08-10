@@ -23,12 +23,6 @@ A Conditional Access and identity-governance baseline for Microsoft Entra ID, ex
 
 ---
 
-|---|---|
-| Implement identities in Entra ID | Persona/access-tier model, break-glass account design |
-| Authentication & access management | CA policies, MFA enforcement, legacy-auth block, risk-based access |
-| Application access | App-scoped policy targeting, guest/external access controls |
-| Identity governance | PIM eligible assignments, quarterly access reviews, Identity Protection risk policies |
-
 ---
 
 ## Applying it (requires a tenant)
