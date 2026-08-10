@@ -1,4 +1,4 @@
-# Entra ID Identity Governance — Zero Trust Baseline (SC-300)
+# Entra ID Identity Governance — Zero Trust Baseline
 
 A Conditional Access and identity-governance baseline for Microsoft Entra ID, expressed as policy-as-code plus a Microsoft Graph automation script. Demonstrates the **SC-300 (Identity and Access Administrator)** skill set: Conditional Access, MFA, PIM, access reviews, and Identity Protection — designed around Zero Trust.
 
