@@ -1,8 +1,8 @@
 # Entra ID Identity Governance — Zero Trust Baseline
 
-A Conditional Access and identity-governance baseline for Microsoft Entra ID, expressed as policy-as-code plus a Microsoft Graph automation script. Demonstrates the **SC-300 (Identity and Access Administrator)** skill set: Conditional Access, MFA, PIM, access reviews, and Identity Protection — designed around Zero Trust.
+A Conditional Access and identity-governance baseline for Microsoft Entra ID, expressed as policy-as-code plus a Microsoft Graph automation script. Covers Conditional Access, MFA, Privileged Identity Management (PIM), access reviews, and Identity Protection — designed around Zero Trust principles.
 
-> **Cert link:** Backs my **SC-300 (Identity and Access Administrator)** knowledge. The policies are authored as Microsoft Graph JSON and provisioned by a PowerShell/Graph script. Applying them requires an Entra ID tenant with admin rights — this repo is the policy-as-code and the design behind it.
+Extends the identity & governance domain of my **AZ-104 (Azure Administrator Associate)** certification into a full Zero Trust identity design. The policies are authored as Microsoft Graph JSON and provisioned by a PowerShell/Graph script. Applying them requires an Entra ID tenant with admin rights — this repo is the policy-as-code and the design behind it.
 
 ---
 
@@ -23,11 +23,20 @@ A Conditional Access and identity-governance baseline for Microsoft Entra ID, ex
 
 ---
 
+## The identity domains covered
+
+| Domain                             | Implemented by                                                                        |
+| ---------------------------------- | ------------------------------------------------------------------------------------- |
+| Identity design in Entra ID        | Persona/access-tier model, break-glass account design                                 |
+| Authentication & access management | CA policies, MFA enforcement, legacy-auth block, risk-based access                    |
+| Application & external access      | App-scoped policy targeting, guest/external access controls                           |
+| Identity governance                | PIM eligible assignments, quarterly access reviews, Identity Protection risk policies |
+
 ---
 
 ## Applying it (requires a tenant)
 
-```powershell
+```
 Install-Module Microsoft.Graph -Scope CurrentUser
 # Review every policy and replace the break-glass placeholder first.
 ./Deploy-IdentityGovernance.ps1 -WhatIf      # preview, no changes
