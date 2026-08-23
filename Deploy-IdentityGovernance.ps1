@@ -45,7 +45,7 @@ Connect-MgGraph -Scopes $scopes
 
 # --- 1. Conditional Access policies ------------------------------------------
 Write-Host "Creating Conditional Access policies..." -ForegroundColor Cyan
-$policies = Get-Content -Raw -Path $PolicyFile | ConvertFrom-Json
+$policies = Get-Content -Raw -Path $PolicyFile | ConvertFrom-Json -AsHashtable
 
 foreach ($policy in $policies) {
     if ($PSCmdlet.ShouldProcess($policy.displayName, 'Create CA policy')) {

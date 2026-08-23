@@ -52,8 +52,8 @@
       "clientAppTypes": ["all"]
     },
     "grantControls": {
-      "operator": "AND",
-      "builtInControls": ["mfa", "compliantDevice", "domainJoinedDevice"]
+      "operator": "OR",
+      "builtInControls": ["compliantDevice", "domainJoinedDevice"]
     }
   },
   {
